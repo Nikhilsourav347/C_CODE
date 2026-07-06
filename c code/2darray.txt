@@ -1,0 +1,221 @@
+1.sum of rows
+
+#include <stdio.h>
+#include<stdlib.h>
+
+int sum(int **arr,int num){
+    for(int row=0;row<num;row++){
+        int sum=0;
+        for(int col=0;col<num;col++){
+            sum+=arr[row][col];
+        }
+        printf("%d\n",sum);
+    }
+    
+}
+int main()
+{
+    int num;
+    scanf("%d",&num);
+    int **arr=(int**)malloc(num*sizeof(int*));
+    for(int i=0;i<num;i++){
+        *(arr+i)=(int*)malloc(num*sizeof(int));
+    }
+    for(int row=0;row<num;row++){
+        for(int col=0;col<num;col++){
+            scanf("%d",&arr[row][col]);
+        }
+    }
+    sum(arr,num);
+
+    return 0;
+}
+
+2.sum of col:
+
+#include <stdio.h>
+#include<stdlib.h>
+
+int sum(int **arr,int num){
+    for(int row=0;row<num;row++){
+        int sum=0;
+        for(int col=0;col<num;col++){
+            sum+=arr[col][row];
+        }
+        printf("%d\n",sum);
+    }
+    
+}
+int main()
+{
+    int num;
+    scanf("%d",&num);
+    int **arr=(int**)malloc(num*sizeof(int*));
+    for(int i=0;i<num;i++){
+        *(arr+i)=(int*)malloc(num*sizeof(int));
+    }
+    for(int row=0;row<num;row++){
+        for(int col=0;col<num;col++){
+            scanf("%d",&arr[row][col]);
+        }
+    }
+    sum(arr,num);
+
+    return 0;
+}
+
+3.Max in all row;
+
+#include <stdio.h>
+#include<stdlib.h>
+
+int sum(int **arr,int num){
+    int imax=0;
+    for(int row=0;row<num;row++){
+            int max=arr[row][0];
+        for(int col=0;col<num;col++){
+            if(arr[row][col]>max){
+                max=arr[row][col];
+            }
+        }
+        if(max>imax){
+            imax=max;
+        }
+    }
+    return imax;
+    
+}
+int main()
+{
+    int num;
+    scanf("%d",&num);
+    int **arr=(int**)malloc(num*sizeof(int*));
+    for(int i=0;i<num;i++){
+        *(arr+i)=(int*)malloc(num*sizeof(int));
+    }
+    for(int row=0;row<num;row++){
+        for(int col=0;col<num;col++){
+            scanf("%d",&arr[row][col]);
+        }
+    }
+    int max=sum(arr,num);
+    printf("%d",max);
+    return 0;
+}
+
+4.max in all col:
+
+#include <stdio.h>
+#include<stdlib.h>
+
+int sum(int **arr,int num){
+    int imax=0;
+    for(int row=0;row<num;row++){
+            int max=arr[0][row];
+        for(int col=0;col<num;col++){
+            if(arr[col][row]>max){
+                max=arr[col][row];
+            }
+        }
+        if(max>imax){
+            imax=max;
+        }
+    }
+    return imax;
+    
+}
+int main()
+{
+    int num;
+    scanf("%d",&num);
+    int **arr=(int**)malloc(num*sizeof(int*));
+    for(int i=0;i<num;i++){
+        *(arr+i)=(int*)malloc(num*sizeof(int));
+    }
+    for(int row=0;row<num;row++){
+        for(int col=0;col<num;col++){
+            scanf("%d",&arr[row][col]);
+        }
+    }
+    int max=sum(arr,num);
+    printf("%d",max);
+    return 0;
+}
+
+5.Min of all row:
+
+#include <stdio.h>
+#include<stdlib.h>
+
+int sum(int **arr,int num){
+    int imin=arr[0][0];
+    for(int row=0;row<num;row++){
+            int min=arr[row][0];
+        for(int col=0;col<num;col++){
+            if(arr[col][row]<min){
+                min=arr[col][row];
+            }
+        }
+        if(min<imin){
+            imin=min;
+        }
+    }
+    return imin;
+    
+}
+int main()
+{
+    int num;
+    scanf("%d",&num);
+    int **arr=(int**)malloc(num*sizeof(int*));
+    for(int i=0;i<num;i++){
+        *(arr+i)=(int*)malloc(num*sizeof(int));
+    }
+    for(int row=0;row<num;row++){
+        for(int col=0;col<num;col++){
+            scanf("%d",&arr[row][col]);
+        }
+    }
+    int min=sum(arr,num);
+    printf("%d",min);
+    return 0;
+}
+
+6.Min in all col:
+
+#include <stdio.h>
+#include<stdlib.h>
+
+int sum(int **arr,int num){
+    int imin=arr[0][0];
+    for(int row=0;row<num;row++){
+            int min=arr[0][row];
+        for(int col=0;col<num;col++){
+            if(arr[row][col]<min){
+                min=arr[row][col];
+            }
+        }
+        if(min<imin){
+            imin=min;
+        }
+    }
+    return imin;
+    
+}
+int main()
+{
+    int num;
+    scanf("%d",&num);
+    int **arr=(int**)malloc(num*sizeof(int*));
+    for(int i=0;i<num;i++){
+        *(arr+i)=(int*)malloc(num*sizeof(int));
+    }
+    for(int row=0;row<num;row++){
+        for(int col=0;col<num;col++){
+            scanf("%d",&arr[row][col]);
+        }
+    }
+    int min=sum(arr,num);
+    printf("%d",min);
+    return 0;
+}
