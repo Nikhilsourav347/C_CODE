@@ -1,0 +1,525 @@
+1. Balanced Brackets Checker
+Detailed Scenario
+A compiler assistant must quickly verify whether every opening bracket in a student program is closed in the correct order.
+Detailed Description
+Given a string containing only brackets (), {}, and [], determine whether the string is balanced. A string is balanced when
+each opening bracket has the same type of closing bracket and brackets close in the correct order.
+Input Format
+A single string S containing bracket characters.
+Output Format
+Print YES if the bracket string is balanced, otherwise print NO.
+Constraints
+ 1 <= |S| <= 100000
+ S contains only characters from: ( ) { } [ ]
+Sample Input
+{[()]}
+Sample Output
+YES
+Explanation
+Push opening brackets into a stack. When a closing bracket appears, the top of the stack must contain its matching opening
+bracket. At the end, the stack must be empty.
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 (((((((((()))))))))) YES
+2 ([{}]){}([]) YES
+3 ([)] NO
+4 (((((() NO
+5 }{{[()]}} NO
+
+
+#include<stdio.h>
+#include<stdlib.h>
+struct node{
+    char data;
+    struct node *next;
+}*head=NULL;
+
+void push(char data){
+    struct node *newnode=(struct node*)malloc(sizeof(struct node));
+    newnode->data=data;
+    newnode->next=head;
+    head=newnode;
+}
+
+void pop(){
+    struct node *temp=head;
+    head=head->next;
+    free(temp);
+}
+
+int main(){
+    char num[100];
+    scanf("%[^\n]",num);
+    for(int i=0;num[i]!='\0';i++){
+        if(num[i]=='(' || num[i]=='{' || num[i]=='[' ){
+            push(num[i]);
+        }
+        else{
+            if(head==NULL){
+                printf("invalid");
+                return 0;
+            }
+            if(num[i]=='}' && head->data!='{'){
+                printf("invalid");
+                return 0;
+            }
+            if(num[i]==')' && head->data!='('){
+                printf("invalid");
+                return 0;
+            }
+            if(num[i]==']' && head->data!='['){
+                printf("invalid");
+                return 0;
+            }
+            pop();
+        }
+    }
+    printf("valid");
+    return 0;
+}
+=================================================================================================================================
+
+2. Remove Adjacent Duplicate Letters
+Detailed Scenario
+A text-cleaning tool removes repeated adjacent letters caused by keyboard bounce.
+Detailed Description
+Given a lowercase string, repeatedly remove two equal adjacent characters until no such pair exists. Print the final string. If
+the final string is empty, print EMPTY.
+Input Format
+A single lowercase string S.
+Output Format
+Print the string after all removals. Print EMPTY if the result has no characters.
+Constraints
+ 1 <= |S| <= 100000
+ S contains lowercase English letters only.
+Sample Input
+abbaca
+Sample Output
+ca
+Explanation
+Use a stack. If the current character is equal to the stack top, pop it. Otherwise push it. For abbaca: remove bb, then aa,
+leaving ca.
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 azxxzy ay
+2 aaaaaaaa EMPTY
+3 abccba EMPTY
+4 aabccbdd b
+5 abbacddc EMPTY
+
+
+#include<stdio.h>
+#include<stdlib.h>
+struct node{
+    char data;
+    struct node *next;
+}*head=NULL;
+
+void push(char data){
+    struct node *newnode=(struct node*)malloc(sizeof(struct node));
+    newnode->data=data;
+    newnode->next=head;
+    head=newnode;
+    
+}
+
+void pop(){
+    struct node *temp=head;
+    head=head->next;
+    free(temp);
+}
+
+void print(){
+    struct node *temp1=head;
+    while(temp1!=NULL){
+        printf("%c",temp1->data);
+        temp1=temp1->next;
+    }
+}
+
+
+int main(){
+    char num[100];
+    scanf("%[^\n]",num);
+    push(num[0]);
+    for(int i=1;num[i]!='\0';i++){
+        if(head !=NULL && head->data==num[i]){
+            pop(head);
+        }else{
+            push(num[i]);
+        }
+    }
+    if(head==NULL){
+        printf("EMPTY");
+        return 0;
+    }else{
+        print();
+        return 0;
+    }
+}
+
+=================================================================================================================================
+
+3. Reverse Words Using Stack
+Detailed Scenario
+A command-line note application wants to display the words of a sentence in reverse order.
+Detailed Description
+Given a sentence with words separated by a single space, reverse the order of words using a stack. Characters inside each
+word must remain unchanged.
+Input Format
+A single line sentence S.
+Output Format
+Print the words in reverse order separated by one space.
+Constraints
+ 1 <= |S| <= 10000
+ Words contain lowercase/uppercase letters and digits.
+ There is exactly one space between words.
+Sample Input
+I love stack
+Sample Output
+stack love I
+Explanation
+Push each word into a stack, then pop and print words. Since stack is LIFO, the last word comes first.
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 coding is fun fun is coding
+2 one two three four five five four three two one
+3 Stack123 Practice456 Easy789 Easy789 Practice456 Stack123
+4 a b c d e f g g f e d c b a
+5 single single
+
+#include<stdio.h>
+#include<stdlib.h>
+struct node{
+    char data;
+    struct node *next;
+}*head=NULL;
+
+void push(char data){
+    struct node *newnode=(struct node*)malloc(sizeof(struct node));
+    newnode->data=data;
+    newnode->next=head;
+    head=newnode;
+    
+}
+
+void print(){
+    struct node *temp2=head;
+    while(temp2!=NULL){
+        printf("%c",temp2->data);
+        temp2=temp2->next;
+    }
+}
+
+
+int main(){
+    char num[100];
+    scanf("%[^\n]",num);
+    for(int i=0;num[i]!='\0';i++){
+        if(num[i]==' '){
+            int n=i-1;
+            while(n>=0 && num[n]!=' '){
+                push(num[n]);
+                n--;
+            }
+            push(' ');
+        }
+         if(num[i+1]=='\0'){
+            int n=i;
+            while(n>=0 && num[n]!=' '){
+                push(num[n]);
+                n--;
+            }
+        }
+        
+    }
+    print();
+   
+}
+
+=================================================================================================================================
+
+4. Next Greater Element to the Right
+Detailed Scenario
+A stock dashboard needs to show the next future price that is higher than the current price.
+Detailed Description
+Given an array of integers, for every element print the next greater element on its right. If no greater element exists, print -1.
+Input Format
+First line: integer N. Second line: N integers.
+Output Format
+Print N integers where the i-th value is the next greater element for arr[i], or -1.
+Constraints
+ 1 <= N <= 100000
+ -10^9 <= arr[i] <= 10^9
+Sample Input
+5
+4 5 2 25 7
+Sample Output
+5 25 25 -1 -1
+Explanation
+Scan from right to left. Maintain a stack of useful greater elements. Pop all elements less than or equal to current. The stack
+top becomes the answer.
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 8
+13 7 6 12 10 15 3 2
+15 12 12 15 15 -1 -1 -1
+2 6
+5 4 3 2 1 0
+-1 -1 -1 -1 -1 -1
+3 7
+1 3 2 4 3 5 1
+3 4 4 5 5 -1 -1
+4 5
+-2 -1 -3 0 -4
+-1 0 0 -1 -1
+5 10
+2 2 2 3 3 1 4 4 0 5
+3 3 3 4 4 4 5 5 5 -1
+
+
+#include<stdio.h>
+#include<stdlib.h>
+struct node{
+    char data;
+    struct node *next;
+}*head=NULL;
+
+void push(char data){
+    struct node *newnode=(struct node*)malloc(sizeof(struct node));
+    newnode->data=data;
+    newnode->next=head;
+    head=newnode;
+    
+}
+
+struct node *head2=NULL;
+
+void reve(){
+    struct node *temp1=head;
+    while(temp1!=NULL){
+        struct node *newnode=(struct node*)malloc(sizeof(struct node));
+        newnode->data=temp1->data;
+        newnode->next=head2;
+        head2=newnode;
+        temp1=temp1->next;
+    }
+}
+
+void nextgreat(){
+    struct node *temp1=head2;
+    while(temp1!=NULL){
+        struct node *temp2=temp1->next;
+        while(temp2!=NULL){
+            if(temp1->data < temp2->data){
+                printf("%d ",temp2->data);
+                temp1=temp1->next;
+                temp2=temp1->next;
+            }else{
+                temp2=temp2->next;
+            }
+        }
+        printf("-1 ");
+        temp1=temp1->next;
+    }
+}
+
+void print(){
+    struct node *temp1=head2;
+    while(temp1!=NULL){
+        printf("%d ",temp1->data);
+        temp1=temp1->next;
+    }
+}
+
+int main(){
+    int num;
+    scanf("%d",&num);
+    for(int i=0;i<num;i++){
+        int n;
+        scanf("%d",&n);
+        push(n);
+    }
+    reve();
+    nextgreat();
+    
+}
+
+=================================================================================================================================
+
+5. Min Stack Operations
+Detailed Scenario
+A game engine stores scores and must answer the minimum active score instantly after push and pop operations.
+Detailed Description
+Process stack operations. PUSH x adds x, POP removes the top if available, and MIN prints the current minimum. If MIN is
+called on an empty stack, print EMPTY.
+Input Format
+First line: Q. Next Q lines: PUSH x, POP, or MIN.
+Output Format
+For every MIN operation, print the current minimum or EMPTY.
+Constraints
+ 1 <= Q <= 100000
+ -10^9 <= x <= 10^9
+Sample Input
+6
+PUSH 5
+PUSH 3
+MIN
+POP
+MIN
+POP
+Sample Output
+3
+5
+Explanation
+Use two stacks: one normal stack and one minimum stack. Push the new minimum each time so MIN is O(1).
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 9
+MIN
+PUSH 10
+PUSH 5
+PUSH 5
+MIN
+POP
+MIN
+POP
+MIN
+EMPTY
+5
+5
+10
+2 8
+PUSH -1
+PUSH -5
+MIN
+POP
+MIN
+POP
+MIN
+POP
+-5
+-1
+EMPTY
+3 10
+PUSH 7
+6
+7
+PUSH 8
+PUSH 6
+MIN
+POP
+MIN
+POP
+MIN
+POP
+MIN
+7
+EMPTY
+4
+7
+PUSH 2
+PUSH 1
+PUSH 3
+MIN
+POP
+POP
+MIN
+12
+5
+6
+POP
+MIN
+PUSH 4
+POP
+POP
+MIN
+EMPTY
+EMPTY
+
+
+=================================================================================================================================
+
+6. Postfix Expression Evaluation
+Detailed Scenario
+A calculator app receives expressions in postfix notation and must evaluate them without using parentheses.
+Detailed Description
+Given a postfix expression containing single-digit operands and operators +, -, *, /, evaluate the expression. Division is
+integer division truncated toward zero.
+Input Format
+A single string expression with tokens separated by spaces.
+Output Format
+Print the evaluated integer result.
+Constraints
+ 1 <= number of tokens <= 10000
+ Operands are digits 0 to 9.
+ Expression is valid.
+Sample Input
+2 3 1 * + 9 -
+Sample Output
+-4
+Explanation
+Push operands. When an operator appears, pop the last two operands, apply the operator, and push the result.
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 5 1 2 + 4 * + 3 - 14
+2 8 2 / 3 - 4 2 * + 9
+3 7 3 - 2 1 + * 12
+4 9 5 2 + * 6 - 57
+5 4 2 5 * + 1 3 2 * + / 2
+
+#include<stdio.h>
+#include<stdlib.h>
+struct node{
+    int data;
+    struct node *next;
+}*head=NULL;
+
+void push(int data){
+    struct node *newnode=(struct node*)malloc(sizeof(struct node));
+    newnode->data=data;
+    newnode->next=head;
+    head=newnode;
+    
+}
+
+void pop(){
+    struct node *temp=head;
+    head=head->next;
+    free(temp);
+}
+
+
+int main(){
+    char num[100];
+    scanf("%[^\n]",num);
+    int sum=0;
+    for(int i=0;num[i]!='\0';i++){
+        if(num[i]=='+' || num[i]=='-' || num[i]=='*' || num[i]=='/'){
+            if(num[i]=='+'){
+                sum=head->data+head->next->data;
+                pop();
+                head->data=sum;
+            }if(num[i]=='-'){
+                sum=head->next->data-head->data;
+                pop();
+                head->data=sum;
+            }if(num[i]=='*'){
+                sum=head->next->data*head->data;
+                pop();
+                head->data=sum;
+            }if(num[i]=='/'){
+                sum=head->next->data/head->data;
+                pop();
+                head->data=sum;
+            }
+       }else{
+           push(num[i]-'0');
+       }
+    }
+    printf("%d",sum);
+}
+
+=================================================================================================================================
+
+
