@@ -522,4 +522,47 @@ int main(){
 
 =================================================================================================================================
 
+7. Valid Push and Pop Sequence
+Detailed Scenario
+A warehouse robot logs stack pushes and pops. The supervisor wants to verify if a recorded pop order is possible.
+Detailed Description
+Given two arrays PUSHED and POPPED of size N containing distinct integers, determine whether POPPED can be
+produced by pushing values in PUSHED order and popping from the stack at any time.
+Input Format
+First line: N. Second line: pushed sequence. Third line: popped sequence.
+Output Format
+Print YES if the pop sequence is valid, otherwise print NO.
+Constraints
+ 1 <= N <= 100000
+ All elements are distinct integers.
+Sample Input
+5
+1 2 3 4 5
+4 5 3 2 1
+Sample Output
+YES
+Explanation
+Push values one by one. After every push, pop while the stack top equals the next required popped value.
+5 Difficult Test Cases
+Test Case Input Expected Output
+1 5
+1 2 3 4 5
+4 3 5 1 2
+NO
+2 6
+1 2 3 4 5 6
+2 1 4 3 6 5
+YES
+3 4
+10 20 30 40
+30 20 40 10
+YES
+4 4
+10 20 30 40
+20 40 10 30
+NO
+5 7
+1 2 3 4 5 6 7
+3 2 1 7 6 5 4
+YES
 
